@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-8">
+    <h1 class="text-2xl mb-4">Navigation Test</h1>
+    
+    <div class="space-x-2 mb-8">
+        <button onclick="showSection('dashboard')" class="bg-blue-600 text-white px-4 py-2 rounded">
+            Show Dashboard
+        </button>
+        <button onclick="showSection('admin')" class="bg-green-600 text-white px-4 py-2 rounded">
+            Show Admin
+        </button>
+        <button onclick="checkState()" class="bg-purple-600 text-white px-4 py-2 rounded">
+            Check State
+        </button>
+    </div>
+
+    <div id="dashboard" class="section p-4 bg-blue-100 rounded">
+        <h2 class="text-xl font-bold">Dashboard Section</h2>
+        <p>This is the dashboard content</p>
+    </div>
+
+    <div id="admin" class="section hidden p-4 bg-green-100 rounded mt-4">
+        <h2 class="text-xl font-bold">Admin Section</h2>
+        <p>This is the admin content</p>
+        <button onclick="alert('Button works!')" class="bg-red-600 text-white px-4 py-2 rounded mt-2">
+            Test Button
+        </button>
+    </div>
+
+    <div id="output" class="mt-8 p-4 bg-gray-100 rounded"></div>
+
+    <script>
+        function showSection(sectionId) {
+            const output = document.getElementById('output');
+            output.innerHTML += `<div>Showing: ${sectionId}</div>`;
+            
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => {
+                s.classList.add('hidden');
+                output.innerHTML += `<div>Hidden: ${s.id}</div>`;
+            });
+            
+            // Show target
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.remove('hidden');
+                output.innerHTML += `<div class="text-green-600">Shown: ${sectionId}</div>`;
+            } else {
+                output.innerHTML += `<div class="text-red-600">NOT FOUND: ${sectionId}</div>`;
+            }
+        }
+
+        function checkState() {
+            const output = document.getElementById('output');
+            output.innerHTML = '<div class="font-bold">Current State:</div>';
+            document.querySelectorAll('.section').forEach(s => {
+                const isHidden = s.classList.contains('hidden');
+                output.innerHTML += `<div>${s.id}: ${isHidden ? 'HIDDEN' : 'VISIBLE'}</div>`;
+            });
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('output').innerHTML = '<div class="text-green-600">Page loaded. Click buttons to test.</div>';
+        });
+    </script>
+</body>
+</html>
